@@ -22,13 +22,22 @@ const ButtonArrow = ({ text, variant = "primary", href = "#", onClick, animate =
     <a
       href={href}
       onClick={handleClick}
-      className={cls("group flex items-center justify-between gap-2 h-10 px-6 text-sm rounded cursor-pointer", variant === "primary" ? "primary-button text-primary-cta-text" : "secondary-button text-secondary-cta-text", className)}
+      className={cls(
+        "group flex items-center justify-between gap-3 h-10 px-6 text-sm rounded cursor-pointer transition-colors duration-200",
+        variant === "primary" ? "primary-button text-primary-cta-text" : "secondary-button text-secondary-cta-text",
+        className
+      )}
     >
-      <span className="truncate md:transition-transform md:duration-300 md:ease-out md:group-hover:translate-x-2">
+      <span className="truncate transition-transform duration-300 ease-out group-hover:translate-x-1.5">
         {text}
       </span>
-      <div className={cls("size-5 flex items-center justify-center rounded md:transition-all md:duration-300 md:ease-out md:group-hover:scale-[0.2] md:group-hover:rotate-90", variant === "primary" ? "secondary-button text-secondary-cta-text" : "primary-button text-primary-cta-text")}>
-        <ArrowRight className="size-3 md:transition-opacity md:duration-700 md:group-hover:opacity-0" />
+      <div
+        className={cls(
+          "size-5 flex items-center justify-center rounded-full transition-all duration-300 ease-out group-hover:scale-[0.25] group-hover:rotate-90 shrink-0",
+          variant === "primary" ? "bg-primary-cta-text text-primary-cta" : "bg-secondary-cta-text text-secondary-cta"
+        )}
+      >
+        <ArrowRight className="size-3 transition-opacity duration-300 group-hover:opacity-0" />
       </div>
     </a>
   );

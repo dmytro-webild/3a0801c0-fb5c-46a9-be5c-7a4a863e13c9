@@ -1,6 +1,7 @@
 "use client";
 
 import { useStyle } from "@/components/ui/useStyle";
+import AuroraBackground from "@/components/ui/AuroraBackground";
 import CornerGlowBackground from "@/components/ui/CornerGlowBackground";
 import GradientBarsBackground from "@/components/ui/GradientBarsBackground";
 import HorizonGlowBackground from "@/components/ui/HorizonGlowBackground";
@@ -12,6 +13,8 @@ const HeroBackgroundSlot = () => {
   const { heroBackground } = useStyle();
 
   switch (heroBackground) {
+    case "aurora":
+      return <AuroraBackground position="absolute" />;
     case "cornerGlow":
       return <CornerGlowBackground position="absolute" />;
     case "gradientBars":
