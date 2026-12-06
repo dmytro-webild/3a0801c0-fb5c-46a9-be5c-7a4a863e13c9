@@ -10,7 +10,7 @@ import ContactCta from "@/components/sections/contact/ContactCta";
 
 export default function HomePage() {
   return (
-<StyleProvider siteBackground="aurora" heroBackground="lightRaysCenter" buttonVariant="arrow">
+<StyleProvider siteBackground="none" heroBackground="aurora" buttonVariant="arrow">
         <SiteBackgroundSlot />
 
         

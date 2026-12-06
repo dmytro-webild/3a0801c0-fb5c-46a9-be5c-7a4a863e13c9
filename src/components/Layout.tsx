@@ -7,7 +7,7 @@ import FooterSimpleReveal from "@/components/sections/footer/FooterSimpleReveal"
 
 export default function Layout() {
   return (
-    <StyleProvider buttonVariant="default" siteBackground="none" heroBackground="none">
+    <StyleProvider buttonVariant="arrow" siteBackground="none" heroBackground="none">
       <SiteBackgroundSlot />
       <NavbarInline
         logo="Bona Labs"
