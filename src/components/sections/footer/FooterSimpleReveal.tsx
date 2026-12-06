@@ -40,11 +40,13 @@ const FooterBottomLink = ({ label, href, onClick }: FooterLink) => {
 
 const FooterSimpleReveal = ({
   brand,
+  logoImageSrc,
   columns,
   copyright,
   links,
 }: {
   brand: string;
+  logoImageSrc?: string;
   columns: FooterColumn[];
   copyright: string;
   links: FooterLink[];
@@ -89,7 +91,11 @@ const FooterSimpleReveal = ({
         >
           <div className="w-content-width mx-auto">
             <div className="flex flex-col md:flex-row gap-10 md:gap-0 justify-between items-start mb-10">
-              <h2 className="text-4xl font-semibold">{brand}</h2>
+              {logoImageSrc ? (
+                <img src={logoImageSrc} alt={brand} className="h-10 md:h-12 w-auto object-contain" />
+              ) : (
+                <h2 className="text-4xl font-semibold">{brand}</h2>
+              )}
 
               <div className="w-full md:w-fit flex flex-wrap gap-y-10 md:gap-12">
                 {columns.map((column) => (

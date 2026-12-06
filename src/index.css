@@ -4,16 +4,16 @@
 @import "./styles/animations.css";
 
 :root {
-  /* @colorThemes/darkTheme/lightPurple */
+  /* @colorThemes/darkTheme/tangerineOrange */
   --background: #050012;
   --card: #040121;
   --foreground: #f0e6ff;
-  --primary-cta: #c89bff;
-  --primary-cta-text: #050012;
-  --secondary-cta: #1d123b;
-  --secondary-cta-text: #f0e6ff;
-  --accent: #684f7b;
-  --background-accent: #65417c;
+  --primary-cta: #ff6b00;
+  --primary-cta-text: #ffffff;
+  --secondary-cta: #26140b;
+  --secondary-cta-text: #ffe8dc;
+  --accent: #ff6b00;
+  --background-accent: #ff5500;
 
   /* @layout/border-radius/soft */
   --radius: 1.5rem;
@@ -132,7 +132,7 @@
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(200, 155, 255, 0.3) rgba(255, 255, 255, 0);
+  scrollbar-color: rgba(255, 107, 0, 0.4) rgba(255, 255, 255, 0);
 }
 
 html {
