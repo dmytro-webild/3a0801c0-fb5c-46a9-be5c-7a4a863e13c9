@@ -2,6 +2,7 @@ import Button from "@/components/ui/Button";
 
 interface NavbarInlineProps {
   logo: string;
+  logoImageSrc?: string;
   navItems: { name: string; href: string }[];
   ctaButton: { text: string; href: string };
 }
@@ -15,11 +16,17 @@ const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, on
   onClose?.();
 };
 
-const NavbarInline = ({ logo, navItems, ctaButton }: NavbarInlineProps) => {
+const NavbarInline = ({ logo, logoImageSrc, navItems, ctaButton }: NavbarInlineProps) => {
   return (
     <nav data-section="navbar" className="fixed z-1000 top-5 left-1/2 -translate-x-1/2 w-content-width">
       <div className="flex items-center justify-between p-2 xl:p-3 2xl:p-4 rounded backdrop-blur-sm card">
-        <a href="/" className="pl-2 text-xl font-medium text-foreground">{logo}</a>
+        <a href="/" className="pl-2 flex items-center gap-3 text-xl font-medium text-foreground">
+          {logoImageSrc ? (
+            <img src={logoImageSrc} alt={logo} className="h-7 w-auto object-contain" />
+          ) : (
+            logo
+          )}
+        </a>
 
         <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-6">
           {navItems.map((item) => (
