@@ -19,12 +19,14 @@ const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, on
 const NavbarInline = ({ logo, logoImageSrc, navItems, ctaButton }: NavbarInlineProps) => {
   return (
     <nav data-section="navbar" className="fixed z-1000 top-5 left-1/2 -translate-x-1/2 w-content-width">
-      <div className="flex items-center justify-between p-2 xl:p-3 2xl:p-4 rounded backdrop-blur-sm card">
-        <a href="/" className="pl-2 flex items-center gap-3 text-xl font-medium text-foreground">
+      <div className="flex items-center justify-between p-2.5 xl:p-3.5 2xl:p-4 rounded-xl backdrop-blur-md bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-950 border border-blue-500/30 shadow-xl shadow-blue-950/40">
+        <a href="/" className="pl-2 flex items-center gap-3 text-xl font-semibold text-white transition-opacity hover:opacity-95">
           {logoImageSrc ? (
-            <img src={logoImageSrc} alt={logo} className="h-7 w-auto object-contain" />
+            <div className="bg-white/10 backdrop-blur-xs p-1.5 rounded-lg border border-white/20 shadow-sm flex items-center justify-center">
+              <img src={logoImageSrc} alt={logo} className="h-10 md:h-12 xl:h-13 w-auto object-contain" />
+            </div>
           ) : (
-            logo
+            <span className="text-2xl font-bold tracking-tight text-white">{logo}</span>
           )}
         </a>
 
@@ -34,7 +36,7 @@ const NavbarInline = ({ logo, logoImageSrc, navItems, ctaButton }: NavbarInlineP
               key={item.name}
               href={item.href}
               onClick={(e) => handleNavClick(e, item.href)}
-              className="relative text-base text-foreground after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-current after:scale-x-0 after:origin-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-left"
+              className="relative text-base text-blue-100 hover:text-white transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-white after:scale-x-0 after:origin-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-left font-medium"
             >
               {item.name}
             </a>

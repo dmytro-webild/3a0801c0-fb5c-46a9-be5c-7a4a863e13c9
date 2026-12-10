@@ -26,8 +26,7 @@ export default function HomePage() {
           primaryButton={{ text: "Book Demo", href: "#features" }}
           secondaryButton={{ text: "Explore Features", href: "#features" }}
           names={["Epic Systems", "Cerner", "AthenaHealth", "eClinicalWorks", "Allscripts", "Google Calendar", "Outlook Medical"]}
-          imageSrc=""
-          hideMedia
+          imageSrc="photo://professional team of doctors in a hospital"
         />
       </div>
 
