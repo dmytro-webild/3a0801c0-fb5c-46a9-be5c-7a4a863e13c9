@@ -26,8 +26,7 @@ export default function HomePage() {
           primaryButton={{ text: "Book Demo", href: "#features" }}
           secondaryButton={{ text: "Explore Features", href: "#features" }}
           names={["Epic Systems", "Cerner", "AthenaHealth", "eClinicalWorks", "Allscripts", "Google Calendar", "Outlook Medical"]}
-          imageSrc=""
-          hideMedia
+          imageSrc="https://img.b2bpic.net/free-photo/medical-assistant-examines-patient-back-muscles-with-physical-touch-technique_482257-122748.jpg"
         />
       </div>
 
@@ -119,10 +118,10 @@ export default function HomePage() {
           rating={5}
           author="Dr. Sarah Chen, Chief Medical Officer at Apex Health"
           avatars={[
-            { name: "Dr. Sarah Chen", imageSrc: "https://storage.googleapis.com/webild/default/templates/skincare/image5.avif" },
-            { name: "User 2", imageSrc: "https://storage.googleapis.com/webild/default/templates/skincare/image6.avif" },
-            { name: "User 3", imageSrc: "https://storage.googleapis.com/webild/default/templates/skincare/image7.avif" },
-            { name: "User 4", imageSrc: "https://storage.googleapis.com/webild/default/templates/skincare/image8.avif" },
+            { name: "Dr. Sarah Chen", imageSrc: "https://img.b2bpic.net/free-photo/doctor-with-stethoscope-tablet_23-2148168370.jpg" },
+            { name: "User 2", imageSrc: "https://img.b2bpic.net/free-photo/portrait-professional-medic-holding-smartphone-texting-showing-green-screen-mockup-design-camera-studio-doctor-hospital-uniform-using-touchscreen-device-presenting-copy-space_482257-42211.jpg" },
+            { name: "User 3", imageSrc: "https://img.b2bpic.net/free-photo/doctor-using-tablet-thinking_23-2147896140.jpg" },
+            { name: "User 4", imageSrc: "https://img.b2bpic.net/free-photo/asian-female-doctor-talking-mobile-phone-office-looking-records_1098-20346.jpg" },
           ]}
         />
       </div>

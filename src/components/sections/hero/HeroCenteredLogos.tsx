@@ -30,14 +30,14 @@ const HeroCenteredLogos = ({
   textAnimation,
 }: HeroCenteredLogosProps) => {
   return (
-    <section aria-label="Hero section" className="relative h-svh flex flex-col mb-20">
-      <HeroBackgroundSlot />
-      {!hideMedia && (
+    <section aria-label="Hero section" className="relative h-svh flex flex-col mb-20 overflow-hidden">
+      {!hideMedia && (imageSrc || videoSrc) && (
         <div className="absolute inset-0 z-0">
           <ImageOrVideo imageSrc={imageSrc} videoSrc={videoSrc} className="size-full object-cover" />
-          <div className="absolute inset-0 bg-background/80" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/70 to-background/95 backdrop-blur-[1px]" />
         </div>
       )}
+      <HeroBackgroundSlot />
 
       <div className="relative z-10 flex-1 flex items-center justify-center">
         <div className="flex flex-col items-center gap-3 pt-8 w-content-width mx-auto text-center">
