@@ -6,15 +6,15 @@
 
 :root {
   /* @colorThemes/darkTheme/minimalist */
-  --background: #0a0a0b;
-  --card: #121316;
-  --foreground: #f4f4f5;
-  --primary-cta: #ff6b00;
-  --primary-cta-text: #ffffff;
-  --secondary-cta: #1c1d22;
-  --secondary-cta-text: #f4f4f5;
-  --accent: #ff6b00;
-  --background-accent: #ff5500;
+  --background: #f5faff;
+  --card: #ffffff;
+  --foreground: #001122;
+  --primary-cta: #15479c;
+  --primary-cta-text: #f5faff;
+  --secondary-cta: #ffffff;
+  --secondary-cta-text: #001122;
+  --accent: #a8cce8;
+  --background-accent: #7ba3cf;
 
   /* @layout/border-radius/soft */
   --radius: 1.5rem;
