@@ -26,7 +26,7 @@ export default function HomePage() {
           primaryButton={{ text: "Book Demo", href: "#features" }}
           secondaryButton={{ text: "Explore Features", href: "#features" }}
           names={["Epic Systems", "Cerner", "AthenaHealth", "eClinicalWorks", "Allscripts", "Google Calendar", "Outlook Medical"]}
-          imageSrc="photo://professional team of doctors in a hospital"
+          imageSrc="https://img.b2bpic.net/free-photo/medical-assistant-examines-patient-back-muscles-with-physical-touch-technique_482257-122748.jpg"
         />
       </div>
 
