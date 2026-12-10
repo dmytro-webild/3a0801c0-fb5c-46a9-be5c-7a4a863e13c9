@@ -4,6 +4,7 @@ import { StyleProvider } from '@/components/ui/StyleProvider';
 import SiteBackgroundSlot from '@/components/ui/SiteBackgroundSlot';
 import NavbarInline from "@/components/ui/NavbarInline";
 import FooterSimpleReveal from "@/components/sections/footer/FooterSimpleReveal";
+import CookieConsent from "@/components/ui/CookieConsent";
 
 export default function Layout() {
   return (
@@ -65,6 +66,7 @@ export default function Layout() {
         copyright="© 2026 Bona Labs. All rights reserved."
         links={[{ label: "Privacy Policy" }, { label: "Terms of Service" }]}
       />
+      <CookieConsent />
     </StyleProvider>
   );
 }
