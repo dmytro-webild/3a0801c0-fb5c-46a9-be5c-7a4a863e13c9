@@ -1,146 +1,131 @@
-import { Zap, Shield, Layers, Users, Rocket, Target, Clock, Globe } from "lucide-react";
+import { Bot, Calendar, Clock, ShieldCheck, RefreshCw, User, Stethoscope } from "lucide-react";
 import { StyleProvider } from "@/components/ui/StyleProvider";
 import SiteBackgroundSlot from "@/components/ui/SiteBackgroundSlot";
 import HeroCenteredLogos from "@/components/sections/hero/HeroCenteredLogos";
 import FeaturesBento from "@/components/sections/features/FeaturesBento";
 import FeaturesIconCards from "@/components/sections/features/FeaturesIconCards";
 import TestimonialTrustCard from "@/components/sections/testimonial/TestimonialTrustCard";
-import PricingLayeredCards from "@/components/sections/pricing/PricingLayeredCards";
-import ContactCta from "@/components/sections/contact/ContactCta";
 
 export default function HomePage() {
   return (
-<StyleProvider siteBackground="none" heroBackground="aurora" buttonVariant="arrow">
-        <SiteBackgroundSlot />
+    <StyleProvider siteBackground="none" heroBackground="aurora" buttonVariant="arrow">
+      <SiteBackgroundSlot />
 
-        
+      <div id="hero" data-section="hero">
+        <HeroCenteredLogos
+          textAnimation="slide-up"
+          avatarsSrc={[
+            "https://storage.googleapis.com/webild/default/templates/luxury-travel-agency/testimonial/testimonial1.webp",
+            "https://storage.googleapis.com/webild/default/templates/skincare/image5.avif",
+            "https://storage.googleapis.com/webild/default/templates/skincare/image7.avif",
+            "https://storage.googleapis.com/webild/default/templates/skincare/image8.avif",
+          ]}
+          avatarText="Trusted by 500+ clinics & medical practices"
+          title="AI Bots for Healthcare Administrative Work"
+          description="Automate patient appointments, doctor calendar booking, instant rescheduling, and administrative workflows with intelligent AI bots built for modern practices."
+          primaryButton={{ text: "Book Demo", href: "#features" }}
+          secondaryButton={{ text: "Explore Features", href: "#features" }}
+          names={["Epic Systems", "Cerner", "AthenaHealth", "eClinicalWorks", "Allscripts", "Google Calendar", "Outlook Medical"]}
+          imageSrc=""
+          hideMedia
+        />
+      </div>
 
-        <div id="hero" data-section="hero">
-          <HeroCenteredLogos
-            textAnimation="slide-up"
-            avatarsSrc={[
-              "https://storage.googleapis.com/webild/default/templates/luxury-travel-agency/testimonial/testimonial1.webp",
-              "https://storage.googleapis.com/webild/default/templates/skincare/image5.avif",
-              "https://storage.googleapis.com/webild/default/templates/skincare/image7.avif",
-              "https://storage.googleapis.com/webild/default/templates/skincare/image8.avif",
-            ]}
-            avatarText="Trusted by 1000+ users"
-            title="Build beautiful products faster than ever before"
-            description="A modern platform designed for teams who want to ship fast without sacrificing quality or design consistency."
-            primaryButton={{ text: "Start Free Trial", href: "#pricing" }}
-            secondaryButton={{ text: "Watch Demo", href: "#features" }}
-            names={["Vercel", "Stripe", "GitHub", "Figma", "Notion", "Linear"]}
-            imageSrc=""
-            hideMedia
-          />
-        </div>
+      <div id="features" data-section="features">
+        <FeaturesBento
+          textAnimation="slide-up"
+          tag="Healthcare Automation"
+          title="Simplify Patient & Doctor Workflows"
+          description="Intelligent AI bots designed to streamline healthcare administration, eliminate scheduling bottlenecks, and minimize no-shows."
+          features={[
+            {
+              title: "Patient Appointment Booking",
+              description: "24/7 conversational AI bots handle inbound appointment requests, insurance verification, and automated confirmations.",
+              bentoComponent: "chat-marquee",
+              aiIcon: Bot,
+              userIcon: User,
+              exchanges: [
+                {
+                  userMessage: "I need to schedule an appointment with Dr. Miller for next Tuesday.",
+                  aiResponse: "Dr. Miller has open slots at 9:30 AM and 2:00 PM on Tuesday. Which time works best for you?",
+                },
+                {
+                  userMessage: "9:30 AM works well for me.",
+                  aiResponse: "Great! Your appointment with Dr. Miller is confirmed for Tuesday at 9:30 AM. A calendar invite and SMS confirmation have been sent.",
+                },
+                {
+                  userMessage: "Can I reschedule my appointment on Thursday?",
+                  aiResponse: "Sure! I can move your Thursday appointment to Friday at 11:00 AM or 3:15 PM.",
+                },
+              ],
+              placeholder: "Ask Bona AI to schedule or reschedule...",
+            },
+            {
+              title: "Doctor Calendar & Shift Sync",
+              description: "Real-time synchronization with physician schedules, EHR systems, and clinic availability.",
+              bentoComponent: "info-card-marquee",
+              infoCards: [
+                { icon: Clock, label: "Booking Speed", value: "< 30s" },
+                { icon: Calendar, label: "Calendar Sync", value: "Real-time" },
+                { icon: ShieldCheck, label: "HIPAA Compliant", value: "100%" },
+              ],
+            },
+            {
+              title: "Automated Rescheduling & Reminders",
+              description: "Proactive SMS and voice bots manage cancellation requests and fill empty calendar slots automatically.",
+              bentoComponent: "orbiting-icons",
+              centerIcon: Bot,
+              orbitIcons: [Calendar, Clock, RefreshCw],
+            },
+          ]}
+        />
+      </div>
 
-        <div id="features" data-section="features">
-          <FeaturesBento
-            textAnimation="slide-up"
-            tag="Platform"
-            title="Everything you need to scale"
-            description="Powerful features designed to help your team move faster and build better products together."
-            features={[
-              {
-                title: "Real-time Analytics",
-                description: "Track performance metrics and user behavior with our powerful analytics dashboard.",
-                bentoComponent: "animated-bar-chart",
-              },
-              {
-                title: "Lightning Fast",
-                description: "Built on modern infrastructure for sub-100ms response times globally.",
-                bentoComponent: "info-card-marquee",
-                infoCards: [
-                  { icon: Zap, label: "Latency", value: "<50ms" },
-                  { icon: Globe, label: "Regions", value: "12+" },
-                  { icon: Clock, label: "Uptime", value: "99.9%" },
-                ],
-              },
-              {
-                title: "Enterprise Security",
-                description: "SOC 2 compliant with end-to-end encryption and role-based access control.",
-                bentoComponent: "orbiting-icons",
-                centerIcon: Shield,
-                orbitIcons: [Layers, Users, Target],
-              },
-            ]}
-          />
-        </div>
+      <div data-section="features-icon">
+        <FeaturesIconCards
+          textAnimation="slide-up"
+          tag="Why Bona Labs"
+          title="Purpose-Built for Healthcare Administration"
+          description="Specialized AI capabilities that handle complex medical scheduling and practice administration."
+          features={[
+            {
+              icon: Calendar,
+              title: "Doctor Calendar Booking",
+              description: "Intelligent slot matching based on appointment types, physician preferences, and practice rules.",
+            },
+            {
+              icon: RefreshCw,
+              title: "Instant Rescheduling",
+              description: "Empower patients to reschedule or cancel appointments 24/7 via AI chat or SMS without staff delay.",
+            },
+            {
+              icon: ShieldCheck,
+              title: "HIPAA-Compliant Security",
+              description: "Bank-grade encryption and strict privacy protocols protecting patient data at every touchpoint.",
+            },
+            {
+              icon: Stethoscope,
+              title: "Seamless EHR Integration",
+              description: "Native interoperability with leading healthcare EHR and practice management systems.",
+            },
+          ]}
+        />
+      </div>
 
-        <div data-section="features-icon">
-          <FeaturesIconCards
-            textAnimation="slide-up"
-            tag="Why Choose Us"
-            title="Built by developers, for developers"
-            description="We understand the challenges of modern software development because we face them every day."
-            features={[
-              { icon: Layers, title: "Modular Architecture", description: "Build with composable components that scale with your needs." },
-              { icon: Rocket, title: "Developer Experience", description: "Clean APIs and comprehensive documentation for faster development." },
-              { icon: Shield, title: "Enterprise Security", description: "Bank-level encryption and compliance with industry standards." },
-              { icon: Zap, title: "Lightning Fast", description: "Optimized for performance with sub-second response times." },
-            ]}
-          />
-        </div>
-
-        <div id="testimonials" data-section="testimonials">
-          <TestimonialTrustCard
-            textAnimation="slide-up"
-            quote="This platform has completely transformed how we build products. The developer experience is unmatched and we've shipped 3x faster since switching."
-            rating={5}
-            author="Sarah Chen, CTO at TechFlow"
-            avatars={[
-              { name: "Sarah Chen", imageSrc: "https://storage.googleapis.com/webild/default/templates/skincare/image5.avif" },
-              { name: "User 2", imageSrc: "https://storage.googleapis.com/webild/default/templates/skincare/image6.avif" },
-              { name: "User 3", imageSrc: "https://storage.googleapis.com/webild/default/templates/skincare/image7.avif" },
-              { name: "User 4", imageSrc: "https://storage.googleapis.com/webild/default/templates/skincare/image8.avif" },
-            ]}
-          />
-        </div>
-
-        <div id="pricing" data-section="pricing">
-          <PricingLayeredCards
-            textAnimation="slide-up"
-            tag="Pricing"
-            title="Simple, transparent pricing"
-            description="Choose the plan that fits your team. All plans include a 14-day free trial."
-            plans={[
-              {
-                tag: "Starter",
-                price: "$29/mo",
-                description: "Perfect for small teams getting started",
-                primaryButton: { text: "Start Free Trial", href: "#" },
-                features: ["Up to 5 team members", "10GB storage", "Basic analytics", "Email support", "API access"],
-              },
-              {
-                tag: "Pro",
-                price: "$79/mo",
-                description: "For growing teams that need more power",
-                primaryButton: { text: "Start Free Trial", href: "#" },
-                features: ["Up to 20 team members", "100GB storage", "Advanced analytics", "Priority support", "Custom integrations", "SSO authentication"],
-              },
-              {
-                tag: "Enterprise",
-                price: "Custom",
-                description: "For large organizations with custom needs",
-                primaryButton: { text: "Contact Sales", href: "#contact" },
-                features: ["Unlimited team members", "Unlimited storage", "Custom analytics", "Dedicated support", "Custom contracts", "On-premise option"],
-              },
-            ]}
-          />
-        </div>
-
-        <div id="contact" data-section="contact">
-          <ContactCta
-            textAnimation="slide-up"
-            tag="Get Started"
-            text="Join thousands of developers building better products with our platform."
-            primaryButton={{ text: "Start Free Trial", href: "#pricing" }}
-            secondaryButton={{ text: "Talk to Sales", href: "#" }}
-          />
-        </div>
-
-        
-      </StyleProvider>
+      <div id="testimonials" data-section="testimonials">
+        <TestimonialTrustCard
+          textAnimation="slide-up"
+          quote="Bona Labs' AI bots transformed our clinic's operations. Patient scheduling phone calls dropped by 75%, and doctor calendar booking is now completely automated."
+          rating={5}
+          author="Dr. Sarah Chen, Chief Medical Officer at Apex Health"
+          avatars={[
+            { name: "Dr. Sarah Chen", imageSrc: "https://storage.googleapis.com/webild/default/templates/skincare/image5.avif" },
+            { name: "User 2", imageSrc: "https://storage.googleapis.com/webild/default/templates/skincare/image6.avif" },
+            { name: "User 3", imageSrc: "https://storage.googleapis.com/webild/default/templates/skincare/image7.avif" },
+            { name: "User 4", imageSrc: "https://storage.googleapis.com/webild/default/templates/skincare/image8.avif" },
+          ]}
+        />
+      </div>
+    </StyleProvider>
   );
 }

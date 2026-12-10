@@ -14,11 +14,9 @@ export default function Layout() {
         logoImageSrc="https://storage.googleapis.com/webild/users/user_3N5hrMw571SZPYsZNsw2FvgCAq1/uploaded-1796568446451-cyxlnstz.png"
         navItems={[
           { name: "Features", href: "#features" },
-          { name: "Pricing", href: "#pricing" },
           { name: "Testimonials", href: "#testimonials" },
-          { name: "Contact", href: "#contact" },
         ]}
-        ctaButton={{ text: "Get Started", href: "#pricing" }}
+        ctaButton={{ text: "Book Demo", href: "#features" }}
       />
       <main className="flex-grow">
         <Outlet />
@@ -28,38 +26,38 @@ export default function Layout() {
         logoImageSrc="https://storage.googleapis.com/webild/users/user_3N5hrMw571SZPYsZNsw2FvgCAq1/uploaded-1796568446451-cyxlnstz.png"
         columns={[
           {
-            title: "Product",
+            title: "Solutions",
             items: [
-              { label: "Features", href: "#features" },
-              { label: "Pricing", href: "#pricing" },
-              { label: "Changelog", href: "#" },
-              { label: "Roadmap", href: "#" },
+              { label: "Patient Appointments", href: "#features" },
+              { label: "Doctor Calendar Booking", href: "#features" },
+              { label: "Appointment Rescheduling", href: "#features" },
+              { label: "EHR Integration", href: "#features" },
             ],
           },
           {
             title: "Company",
             items: [
-              { label: "About", href: "#" },
-              { label: "Blog", href: "#" },
+              { label: "About Bona Labs", href: "#" },
+              { label: "Clinical Advisors", href: "#" },
               { label: "Careers", href: "#" },
-              { label: "Press", href: "#" },
+              { label: "News", href: "#" },
             ],
           },
           {
             title: "Resources",
             items: [
               { label: "Documentation", href: "#" },
-              { label: "API Reference", href: "#" },
-              { label: "Guides", href: "#" },
+              { label: "HIPAA Security", href: "#" },
+              { label: "Case Studies", href: "#" },
               { label: "Support", href: "#" },
             ],
           },
           {
             title: "Legal",
             items: [
-              { label: "Privacy", href: "#" },
-              { label: "Terms", href: "#" },
-              { label: "Security", href: "#" },
+              { label: "Privacy Policy", href: "#" },
+              { label: "Terms of Service", href: "#" },
+              { label: "HIPAA Compliance", href: "#" },
             ],
           },
         ]}
