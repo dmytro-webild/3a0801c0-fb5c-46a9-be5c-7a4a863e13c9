@@ -119,7 +119,7 @@ export default function HomePage() {
           rating={5}
           author="Dr. Sarah Chen, Chief Medical Officer at Apex Health"
           avatars={[
-            { name: "Dr. Sarah Chen", imageSrc: "https://img.b2bpic.net/free-photo/doctor-with-stethoscope-tablet_23-2148168370.jpg" },
+            { name: "Dr. Sarah Chen", imageSrc: "https://img.b2bpic.net/free-photo/doctor-with-stethoscope-tablet_23-2148168370.jpg?_wi=1" },
             { name: "User 2", imageSrc: "https://img.b2bpic.net/free-photo/portrait-professional-medic-holding-smartphone-texting-showing-green-screen-mockup-design-camera-studio-doctor-hospital-uniform-using-touchscreen-device-presenting-copy-space_482257-42211.jpg" },
             { name: "User 3", imageSrc: "https://img.b2bpic.net/free-photo/doctor-using-tablet-thinking_23-2147896140.jpg" },
             { name: "User 4", imageSrc: "https://img.b2bpic.net/free-photo/asian-female-doctor-talking-mobile-phone-office-looking-records_1098-20346.jpg" },
@@ -134,7 +134,7 @@ export default function HomePage() {
           title="Book Info & Schedule a Demo"
           description="Get in touch with the Bona Labs team to learn how our AI bots can automate calendar booking and patient scheduling for your practice."
           buttonText="Submit Request"
-          imageSrc="https://img.b2bpic.net/free-photo/doctor-with-stethoscope-tablet_23-2148168370.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/doctor-with-stethoscope-tablet_23-2148168370.jpg?_wi=2"
           inputs={[
             { name: "fullName", type: "text", placeholder: "Dr. Jane Smith", label: "Full Name", required: true },
             { name: "email", type: "email", placeholder: "", label: "Work Email", required: true },
