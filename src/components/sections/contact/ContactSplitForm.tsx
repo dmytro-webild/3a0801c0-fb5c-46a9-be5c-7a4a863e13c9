@@ -1,19 +1,20 @@
-import { useState } from "react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import TextAnimation from "@/components/ui/TextAnimation";
 import ImageOrVideo from "@/components/ui/ImageOrVideo";
-import { sendContactEmail } from "@/lib/api/email";
+import { useSiteForm } from "@/components/kit/submitForm";
 
 type InputField = {
   name: string;
   type: string;
   placeholder: string;
+  label?: string;
   required?: boolean;
 };
 
 type TextareaField = {
   name: string;
   placeholder: string;
+  label?: string;
   rows?: number;
   required?: boolean;
 };
@@ -25,7 +26,6 @@ type ContactSplitFormProps = {
   inputs: InputField[];
   textarea?: TextareaField;
   buttonText: string;
-  onSubmit?: (data: Record<string, string>) => void;
   textAnimation: "slide-up" | "fade-blur" | "fade";
 } & ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never });
 
@@ -36,53 +36,20 @@ const ContactSplitForm = ({
   inputs,
   textarea,
   buttonText,
-  onSubmit,
   imageSrc,
   videoSrc,
   textAnimation,
 }: ContactSplitFormProps) => {
-  const [formData, setFormData] = useState<Record<string, string>>(() => {
-    const initial: Record<string, string> = {};
-    inputs.forEach((input) => {
-      initial[input.name] = "";
-    });
-    if (textarea) {
-      initial[textarea.name] = "";
-    }
-    return initial;
-  });
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setError(null);
-    try {
-      await sendContactEmail({ formData });
-      onSubmit?.(formData);
-      const reset: Record<string, string> = {};
-      inputs.forEach((input) => {
-        reset[input.name] = "";
-      });
-      if (textarea) {
-        reset[textarea.name] = "";
-      }
-      setFormData(reset);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to send. Please try again.");
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  const form = useSiteForm();
 
   return (
     <section aria-label="Contact section" className="py-20">
       <div className="w-content-width mx-auto">
-        <ScrollReveal variant="slide-up" className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="p-6 md:p-10 card rounded">
-            <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-              <div className="flex flex-col items-center gap-2 text-center">
+        <ScrollReveal variant="slide-up" className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <div className="p-6 md:p-10 card rounded flex flex-col justify-center">
+            <form onSubmit={form.onSubmit} className="flex flex-col gap-6">
+              {form.honeypot}
+              <div className="flex flex-col items-start gap-2 text-left">
                 <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
                   <p>{tag}</p>
                 </div>
@@ -92,7 +59,7 @@ const ContactSplitForm = ({
                   variant={textAnimation}
                   gradientText={true}
                   tag="h2"
-                  className="text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-balance"
+                  className="text-3xl md:text-4xl 2xl:text-5xl leading-[1.15] font-semibold text-balance text-foreground"
                 />
 
                 <TextAnimation
@@ -100,53 +67,89 @@ const ContactSplitForm = ({
                   variant={textAnimation}
                   gradientText={false}
                   tag="p"
-                  className="text-lg md:text-xl leading-snug text-balance"
+                  className="text-base md:text-lg leading-snug text-foreground/75 text-balance"
                 />
               </div>
 
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-4">
                 {inputs.map((input) => (
-                  <input
-                    key={input.name}
-                    type={input.type}
-                    placeholder={input.placeholder}
-                    value={formData[input.name] || ""}
-                    onChange={(e) => setFormData({ ...formData, [input.name]: e.target.value })}
-                    required={input.required}
-                    aria-label={input.placeholder}
-                    className="w-full px-5 py-3 text-base bg-transparent placeholder:opacity-75 focus:outline-none card rounded"
-                  />
+                  <div key={input.name} className="flex flex-col gap-1.5">
+                    {input.label && (
+                      <label htmlFor={input.name} className="text-xs font-semibold text-foreground/80">
+                        {input.label}
+                      </label>
+                    )}
+                    <input
+                      id={input.name}
+                      name={input.name}
+                      type={input.type}
+                      placeholder={input.placeholder}
+                      required={input.required}
+                      aria-label={input.label || input.placeholder}
+                      className="w-full px-4 py-3 text-sm bg-background/80 text-foreground placeholder:text-foreground/40 focus:outline-none focus:ring-2 focus:ring-primary-cta/30 focus:border-primary-cta card rounded transition-colors"
+                    />
+                  </div>
                 ))}
 
                 {textarea && (
-                  <textarea
-                    placeholder={textarea.placeholder}
-                    value={formData[textarea.name] || ""}
-                    onChange={(e) => setFormData({ ...formData, [textarea.name]: e.target.value })}
-                    required={textarea.required}
-                    rows={textarea.rows || 5}
-                    aria-label={textarea.placeholder}
-                    className="w-full px-5 py-3 text-base bg-transparent placeholder:opacity-75 focus:outline-none resize-none card rounded"
-                  />
+                  <div className="flex flex-col gap-1.5">
+                    {textarea.label && (
+                      <label htmlFor={textarea.name} className="text-xs font-semibold text-foreground/80">
+                        {textarea.label}
+                      </label>
+                    )}
+                    <textarea
+                      id={textarea.name}
+                      name={textarea.name}
+                      placeholder={textarea.placeholder}
+                      required={textarea.required}
+                      rows={textarea.rows || 4}
+                      aria-label={textarea.label || textarea.placeholder}
+                      className="w-full px-4 py-3 text-sm bg-background/80 text-foreground placeholder:text-foreground/40 focus:outline-none focus:ring-2 focus:ring-primary-cta/30 focus:border-primary-cta resize-none card rounded transition-colors"
+                    />
+                  </div>
                 )}
 
                 <button
                   type="submit"
-                  disabled={isLoading}
-                  className="flex items-center justify-center w-full h-10 px-6 text-sm primary-button text-primary-cta-text rounded cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  disabled={form.sending}
+                  className="flex items-center justify-center w-full h-11 px-6 text-sm font-semibold primary-button text-primary-cta-text rounded cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-transform active:scale-[0.99] mt-2 shadow"
                 >
-                  {isLoading ? "Sending..." : buttonText}
+                  {form.sending ? "Sending..." : buttonText}
                 </button>
 
-                {error && (
-                  <p className="text-sm text-red-500 text-center">{error}</p>
+                {form.sent && (
+                  <p className="text-sm text-emerald-800 text-center font-medium bg-emerald-500/10 py-2.5 px-4 rounded border border-emerald-500/30">
+                    Thank you! Your request has been received. Our team will contact you shortly.
+                  </p>
+                )}
+
+                {form.failed && (
+                  <p className="text-sm text-red-800 text-center font-medium bg-red-500/10 py-2.5 px-4 rounded border border-red-500/30">
+                    {form.error || "Failed to send request. Please try again."}
+                  </p>
                 )}
               </div>
             </form>
           </div>
 
-          <div className="h-100 md:h-auto card rounded overflow-hidden">
-            <ImageOrVideo imageSrc={imageSrc} videoSrc={videoSrc} className="size-full object-cover rounded" />
+          <div className="h-80 md:h-auto card rounded overflow-hidden relative min-h-[350px] flex flex-col justify-end">
+            <ImageOrVideo
+              imageSrc={imageSrc}
+              videoSrc={videoSrc}
+              className="absolute inset-0 size-full object-cover"
+            />
+            <div className="relative z-10 p-6 md:p-8 bg-gradient-to-t from-background via-background/80 to-transparent pt-16">
+              <div className="px-3 py-1 mb-2 text-xs card rounded w-fit">
+                <p>24/7 AI Administration</p>
+              </div>
+              <h3 className="text-2xl md:text-3xl font-semibold text-foreground leading-snug">
+                Ready to transform your practice scheduling?
+              </h3>
+              <p className="text-sm md:text-base text-foreground/75 mt-2 leading-relaxed">
+                Book a consultation to see how Bona Labs AI bots automate appointments and calendar management.
+              </p>
+            </div>
           </div>
         </ScrollReveal>
       </div>

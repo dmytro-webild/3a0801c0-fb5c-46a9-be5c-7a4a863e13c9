@@ -15,8 +15,9 @@ export default function Layout() {
         navItems={[
           { name: "Features", href: "#features" },
           { name: "Testimonials", href: "#testimonials" },
+          { name: "Contact", href: "#contact" },
         ]}
-        ctaButton={{ text: "Book Demo", href: "#features" }}
+        ctaButton={{ text: "Book Info & Demo", href: "#contact" }}
       />
       <main className="flex-grow">
         <Outlet />
