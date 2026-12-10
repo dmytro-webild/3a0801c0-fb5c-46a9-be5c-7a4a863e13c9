@@ -5,6 +5,7 @@ import HeroCenteredLogos from "@/components/sections/hero/HeroCenteredLogos";
 import FeaturesBento from "@/components/sections/features/FeaturesBento";
 import FeaturesIconCards from "@/components/sections/features/FeaturesIconCards";
 import TestimonialTrustCard from "@/components/sections/testimonial/TestimonialTrustCard";
+import ContactSplitForm from "@/components/sections/contact/ContactSplitForm";
 
 export default function HomePage() {
   return (
@@ -23,7 +24,7 @@ export default function HomePage() {
           avatarText="Trusted by 500+ clinics & medical practices"
           title="AI Bots for Healthcare Administrative Work"
           description="Automate patient appointments, doctor calendar booking, instant rescheduling, and administrative workflows with intelligent AI bots built for modern practices."
-          primaryButton={{ text: "Book Demo", href: "#features" }}
+          primaryButton={{ text: "Book Info & Demo", href: "#contact" }}
           secondaryButton={{ text: "Explore Features", href: "#features" }}
           names={["Epic Systems", "Cerner", "AthenaHealth", "eClinicalWorks", "Allscripts", "Google Calendar", "Outlook Medical"]}
           imageSrc="https://img.b2bpic.net/free-photo/medical-assistant-examines-patient-back-muscles-with-physical-touch-technique_482257-122748.jpg"
@@ -123,6 +124,30 @@ export default function HomePage() {
             { name: "User 3", imageSrc: "https://img.b2bpic.net/free-photo/doctor-using-tablet-thinking_23-2147896140.jpg" },
             { name: "User 4", imageSrc: "https://img.b2bpic.net/free-photo/asian-female-doctor-talking-mobile-phone-office-looking-records_1098-20346.jpg" },
           ]}
+        />
+      </div>
+
+      <div id="contact" data-section="contact">
+        <ContactSplitForm
+          textAnimation="slide-up"
+          tag="Contact Us"
+          title="Book Info & Schedule a Demo"
+          description="Get in touch with the Bona Labs team to learn how our AI bots can automate calendar booking and patient scheduling for your practice."
+          buttonText="Submit Request"
+          imageSrc="https://img.b2bpic.net/free-photo/doctor-with-stethoscope-tablet_23-2148168370.jpg"
+          inputs={[
+            { name: "fullName", type: "text", placeholder: "Dr. Jane Smith", label: "Full Name", required: true },
+            { name: "email", type: "email", placeholder: "", label: "Work Email", required: true },
+            { name: "practiceName", type: "text", placeholder: "Apex Health Partners", label: "Clinic / Practice Name", required: true },
+            { name: "phone", type: "tel", placeholder: "+1 (555) 000-0000", label: "Phone Number", required: false },
+          ]}
+          textarea={{
+            name: "message",
+            placeholder: "Tell us about your practice's scheduling needs or questions...",
+            label: "How can we help?",
+            rows: 4,
+            required: false,
+          }}
         />
       </div>
     </StyleProvider>
