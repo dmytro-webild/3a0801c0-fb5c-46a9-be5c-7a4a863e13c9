@@ -1,6 +1,7 @@
+import { useState } from "react";
 import Button from "@/components/ui/Button";
 import { useButtonClick } from "@/hooks/useButtonClick";
-import { Linkedin } from "lucide-react";
+import { Linkedin, Menu, X } from "lucide-react";
 
 const BONALABS_LINKEDIN = "https://www.linkedin.com/company/bonalabs";
 
@@ -11,14 +12,14 @@ interface NavbarInlineProps {
   ctaButton: { text: string; href: string };
 }
 
-const NavLink = ({ name, href }: { name: string; href: string }) => {
-  const handleClick = useButtonClick(href);
+const NavLink = ({ name, href, onClick }: { name: string; href: string; onClick?: () => void }) => {
+  const handleClick = useButtonClick(href, onClick);
 
   return (
     <a
       href={href}
       onClick={handleClick}
-      className="relative text-sm xl:text-base text-blue-100 hover:text-white transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-white after:scale-x-0 after:origin-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-left font-medium"
+      className="text-sm xl:text-base text-foreground/80 hover:text-primary-cta font-semibold transition-colors py-1.5 px-1"
     >
       {name}
     </a>
@@ -26,28 +27,46 @@ const NavLink = ({ name, href }: { name: string; href: string }) => {
 };
 
 const NavbarInline = ({ logo, logoImageSrc, navItems, ctaButton }: NavbarInlineProps) => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const handleLogoClick = useButtonClick("/");
   const handleLinkedinClick = useButtonClick(BONALABS_LINKEDIN);
 
   return (
-    <nav data-section="navbar" className="fixed z-1000 top-5 left-1/2 -translate-x-1/2 w-content-width">
-      <div className="flex items-center justify-between p-2.5 xl:p-3.5 2xl:p-4 rounded-xl backdrop-blur-md bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-950 border border-blue-500/30 shadow-xl shadow-blue-950/40">
-        <a href="/" onClick={handleLogoClick} className="pl-2 flex items-center gap-3.5 text-xl font-semibold text-white transition-opacity hover:opacity-95 group">
+    <header className="fixed z-50 top-4 md:top-6 left-1/2 -translate-x-1/2 w-content-width">
+      <nav
+        data-section="navbar"
+        aria-label="Main Navigation"
+        className="relative flex items-center justify-between px-5 py-3 md:px-7 md:py-3.5 rounded-2xl bg-card/90 backdrop-blur-xl border border-foreground/10 shadow-lg shadow-foreground/5 text-foreground transition-all duration-200"
+      >
+        {/* Logo Section */}
+        <a
+          href="/"
+          onClick={handleLogoClick}
+          aria-label={logo}
+          className="flex items-center shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-cta rounded-xl py-0.5"
+        >
           {logoImageSrc ? (
-            <div className="bg-white/15 backdrop-blur-sm p-2 rounded-xl border border-white/30 shadow-md flex items-center justify-center group-hover:scale-105 transition-transform">
-              <img src={logoImageSrc} alt={logo} className="h-12 md:h-14 xl:h-16 w-auto object-contain" />
-            </div>
-          ) : null}
-          <span className="text-2xl md:text-3xl font-extrabold tracking-tight text-white drop-shadow-sm">{logo}</span>
+            <img
+              src={logoImageSrc}
+              alt={logo}
+              className="h-10 sm:h-12 md:h-14 lg:h-16 max-h-16 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+            />
+          ) : (
+            <span className="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground">
+              {logo}
+            </span>
+          )}
         </a>
 
-        <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-5 xl:gap-7">
+        {/* Desktop Nav Links */}
+        <div className="hidden md:flex items-center gap-6 xl:gap-8">
           {navItems.map((item) => (
             <NavLink key={item.name} name={item.name} href={item.href} />
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
+        {/* Desktop Right Actions */}
+        <div className="hidden md:flex items-center gap-3">
           <a
             href={BONALABS_LINKEDIN}
             onClick={handleLinkedinClick}
@@ -55,14 +74,53 @@ const NavbarInline = ({ logo, logoImageSrc, navItems, ctaButton }: NavbarInlineP
             rel="noopener noreferrer"
             title="BonaLabs LinkedIn Profile"
             aria-label="BonaLabs LinkedIn Profile"
-            className="p-2 rounded-lg bg-white/10 text-blue-200 hover:text-white hover:bg-blue-500/30 transition-all border border-white/10 flex items-center justify-center"
+            className="p-2.5 rounded-xl bg-foreground/5 text-foreground/80 hover:text-primary-cta hover:bg-primary-cta/10 transition-all border border-foreground/10 flex items-center justify-center shrink-0"
           >
             <Linkedin className="size-5" />
           </a>
           <Button text={ctaButton.text} href={ctaButton.href} variant="primary" animate={false} />
         </div>
-      </div>
-    </nav>
+
+        {/* Mobile Menu Toggle Button */}
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          className="md:hidden p-2.5 rounded-xl bg-foreground/5 text-foreground hover:bg-foreground/10 transition-colors border border-foreground/10"
+        >
+          {mobileMenuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
+        </button>
+      </nav>
+
+      {/* Mobile Drawer Dropdown */}
+      {mobileMenuOpen && (
+        <div className="md:hidden mt-2 p-5 rounded-2xl bg-card/95 backdrop-blur-xl border border-foreground/10 shadow-2xl flex flex-col gap-4 animate-in fade-in slide-in-from-top-2 duration-200">
+          <div className="flex flex-col gap-3">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.name}
+                name={item.name}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+              />
+            ))}
+          </div>
+          <div className="pt-3 border-t border-foreground/10 flex items-center justify-between gap-3">
+            <a
+              href={BONALABS_LINKEDIN}
+              onClick={handleLinkedinClick}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="BonaLabs LinkedIn Profile"
+              aria-label="BonaLabs LinkedIn Profile"
+              className="p-2.5 rounded-xl bg-foreground/5 text-foreground/80 hover:text-primary-cta hover:bg-primary-cta/10 transition-all border border-foreground/10 flex items-center justify-center"
+            >
+              <Linkedin className="size-5" />
+            </a>
+            <Button text={ctaButton.text} href={ctaButton.href} variant="primary" animate={false} />
+          </div>
+        </div>
+      )}
+    </header>
   );
 };
 

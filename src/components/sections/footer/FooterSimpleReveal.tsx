@@ -93,16 +93,21 @@ const FooterSimpleReveal = ({
           <div className="w-content-width mx-auto">
             <div className="flex flex-col md:flex-row gap-10 md:gap-0 justify-between items-start mb-10">
               <div className="flex flex-col gap-4">
-                <a href="/" className="flex items-center gap-4 group">
+                <a href="/" aria-label={brand} className="flex flex-col items-start gap-2 group">
                   {logoImageSrc ? (
-                    <div className="bg-white/15 backdrop-blur-sm p-2.5 rounded-2xl border border-white/20 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
-                      <img src={logoImageSrc} alt={brand} className="h-14 md:h-18 xl:h-20 w-auto object-contain" />
-                    </div>
-                  ) : null}
-                  <div className="flex flex-col">
-                    <span className="text-3xl md:text-4xl xl:text-5xl font-extrabold tracking-tight text-primary-cta-text">{brand}</span>
-                    <span className="text-xs md:text-sm opacity-80 font-medium tracking-wider uppercase mt-0.5">Autonomous Healthcare AI</span>
-                  </div>
+                    <img
+                      src={logoImageSrc}
+                      alt={brand}
+                      className="h-14 md:h-18 xl:h-22 max-h-24 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                    />
+                  ) : (
+                    <span className="text-3xl md:text-4xl xl:text-5xl font-extrabold tracking-tight text-primary-cta-text">
+                      {brand}
+                    </span>
+                  )}
+                  <span className="text-xs md:text-sm opacity-80 font-medium tracking-wider uppercase">
+                    Autonomous Healthcare AI
+                  </span>
                 </a>
                 <a
                   href="mailto:info@thebonalabs.com"
