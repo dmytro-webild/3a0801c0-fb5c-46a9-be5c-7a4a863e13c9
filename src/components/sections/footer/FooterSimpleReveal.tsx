@@ -1,4 +1,5 @@
 import { useRef, useEffect, useState } from "react";
+import { Mail } from "lucide-react";
 import { useButtonClick } from "@/hooks/useButtonClick";
 
 type FooterColumn = {
@@ -91,11 +92,26 @@ const FooterSimpleReveal = ({
         >
           <div className="w-content-width mx-auto">
             <div className="flex flex-col md:flex-row gap-10 md:gap-0 justify-between items-start mb-10">
-              {logoImageSrc ? (
-                <img src={logoImageSrc} alt={brand} className="h-10 md:h-12 w-auto object-contain" />
-              ) : (
-                <h2 className="text-4xl font-semibold">{brand}</h2>
-              )}
+              <div className="flex flex-col gap-4">
+                <a href="/" className="flex items-center gap-4 group">
+                  {logoImageSrc ? (
+                    <div className="bg-white/15 backdrop-blur-sm p-2.5 rounded-2xl border border-white/20 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                      <img src={logoImageSrc} alt={brand} className="h-14 md:h-18 xl:h-20 w-auto object-contain" />
+                    </div>
+                  ) : null}
+                  <div className="flex flex-col">
+                    <span className="text-3xl md:text-4xl xl:text-5xl font-extrabold tracking-tight text-primary-cta-text">{brand}</span>
+                    <span className="text-xs md:text-sm opacity-80 font-medium tracking-wider uppercase mt-0.5">Autonomous Healthcare AI</span>
+                  </div>
+                </a>
+                <a
+                  href="mailto:info@thebonalabs.com"
+                  className="inline-flex items-center gap-2 text-sm md:text-base font-semibold underline underline-offset-4 hover:opacity-80 transition-opacity text-primary-cta-text/90"
+                >
+                  <Mail className="size-4 shrink-0" />
+                  <span>info@thebonalabs.com</span>
+                </a>
+              </div>
 
               <div className="w-full md:w-fit flex flex-wrap gap-y-10 md:gap-12">
                 {columns.map((column) => (

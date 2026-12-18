@@ -50,12 +50,12 @@ export default function Layout() {
             ],
           },
           {
-            title: "Resources",
+            title: "Contact & Support",
             items: [
+              { label: "info@thebonalabs.com", href: "mailto:info@thebonalabs.com" },
+              { label: "Contact Us Form", href: "/contact" },
               { label: "AI Workflow Demo", href: "/demo" },
-              { label: "HIPAA Security", href: "/terms" },
               { label: "BonaLabs LinkedIn", href: BONALABS_LINKEDIN },
-              { label: "Support & Demo Request", href: "/contact" },
             ],
           },
           {

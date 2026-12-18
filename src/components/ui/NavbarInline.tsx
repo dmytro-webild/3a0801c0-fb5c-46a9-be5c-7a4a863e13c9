@@ -32,14 +32,13 @@ const NavbarInline = ({ logo, logoImageSrc, navItems, ctaButton }: NavbarInlineP
   return (
     <nav data-section="navbar" className="fixed z-1000 top-5 left-1/2 -translate-x-1/2 w-content-width">
       <div className="flex items-center justify-between p-2.5 xl:p-3.5 2xl:p-4 rounded-xl backdrop-blur-md bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-950 border border-blue-500/30 shadow-xl shadow-blue-950/40">
-        <a href="/" onClick={handleLogoClick} className="pl-2 flex items-center gap-3 text-xl font-semibold text-white transition-opacity hover:opacity-95">
+        <a href="/" onClick={handleLogoClick} className="pl-2 flex items-center gap-3.5 text-xl font-semibold text-white transition-opacity hover:opacity-95 group">
           {logoImageSrc ? (
-            <div className="bg-white/10 backdrop-blur-xs p-1.5 rounded-lg border border-white/20 shadow-sm flex items-center justify-center">
-              <img src={logoImageSrc} alt={logo} className="h-10 md:h-12 xl:h-13 w-auto object-contain" />
+            <div className="bg-white/15 backdrop-blur-sm p-2 rounded-xl border border-white/30 shadow-md flex items-center justify-center group-hover:scale-105 transition-transform">
+              <img src={logoImageSrc} alt={logo} className="h-12 md:h-14 xl:h-16 w-auto object-contain" />
             </div>
-          ) : (
-            <span className="text-2xl font-bold tracking-tight text-white">{logo}</span>
-          )}
+          ) : null}
+          <span className="text-2xl md:text-3xl font-extrabold tracking-tight text-white drop-shadow-sm">{logo}</span>
         </a>
 
         <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-5 xl:gap-7">

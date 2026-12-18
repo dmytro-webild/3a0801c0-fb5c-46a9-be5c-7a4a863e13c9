@@ -118,7 +118,11 @@ export default function TermsPage() {
                 <h2 className="text-xl md:text-2xl font-semibold text-foreground">5. Contact & Legal Inquiries</h2>
               </div>
               <p className="text-sm md:text-base text-foreground/80 leading-relaxed">
-                For legal inquiries, compliance documents, or BAA execution requests, please contact our legal team or visit our official profile.
+                For legal inquiries, compliance documents, or BAA execution requests, please contact our legal team at{" "}
+                <a href="mailto:info@thebonalabs.com" className="text-primary-cta underline font-semibold">
+                  info@thebonalabs.com
+                </a>{" "}
+                or visit our official profile.
               </p>
               <div className="flex flex-wrap items-center gap-4 mt-2">
                 <a
