@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useScroll, useTransform, motion } from "motion/react";
 import type { LucideIcon } from "lucide-react";
+import { CheckSquare, Square } from "lucide-react";
 import ImageOrVideo from "@/components/ui/ImageOrVideo";
 import TextAnimation from "@/components/ui/TextAnimation";
 import ScrollReveal from "@/components/ui/ScrollReveal";
@@ -82,11 +83,18 @@ const ContactSplitFormParallax = ({
     }
     return initial;
   });
+  const [consented, setConsented] = useState(false);
+  const [consentError, setConsentError] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!consented) {
+      setConsentError(true);
+      return;
+    }
+    setConsentError(false);
     setIsLoading(true);
     setError(null);
     try {
@@ -166,6 +174,36 @@ const ContactSplitFormParallax = ({
                     className="w-full px-5 py-3 text-base bg-transparent placeholder:opacity-75 focus:outline-none resize-none card rounded"
                   />
                 )}
+
+                <div className="flex flex-col gap-1 p-3 card rounded bg-background/50 border border-border/60">
+                  <label className="flex items-start gap-2.5 cursor-pointer select-none group">
+                    <input
+                      type="checkbox"
+                      checked={consented}
+                      onChange={(e) => {
+                        setConsented(e.target.checked);
+                        if (e.target.checked) setConsentError(false);
+                      }}
+                      required
+                      className="sr-only"
+                    />
+                    <div className="mt-0.5 shrink-0 text-primary-cta">
+                      {consented ? (
+                        <CheckSquare className="size-4 text-primary-cta" />
+                      ) : (
+                        <Square className="size-4 text-foreground/40 group-hover:text-foreground/70 transition-colors" />
+                      )}
+                    </div>
+                    <span className="text-xs text-foreground/80 leading-relaxed">
+                      I consent to processing my data to handle this inquiry and agree to the Terms.
+                    </span>
+                  </label>
+                  {consentError && (
+                    <p className="text-xs font-semibold text-red-500 pl-6">
+                      Please check the consent box before submitting.
+                    </p>
+                  )}
+                </div>
 
                 <button
                   type="submit"

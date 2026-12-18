@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { CheckSquare, Square } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import TextAnimation from "@/components/ui/TextAnimation";
 import ImageOrVideo from "@/components/ui/ImageOrVideo";
@@ -41,13 +43,25 @@ const ContactSplitForm = ({
   textAnimation,
 }: ContactSplitFormProps) => {
   const form = useSiteForm();
+  const [consented, setConsented] = useState(false);
+  const [consentError, setConsentError] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    if (!consented) {
+      e.preventDefault();
+      setConsentError(true);
+      return;
+    }
+    setConsentError(false);
+    form.onSubmit(e);
+  };
 
   return (
     <section aria-label="Contact section" className="py-20">
       <div className="w-content-width mx-auto">
         <ScrollReveal variant="slide-up" className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           <div className="p-6 md:p-10 card rounded flex flex-col justify-center">
-            <form onSubmit={form.onSubmit} className="flex flex-col gap-6">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-6">
               {form.honeypot}
               <div className="flex flex-col items-start gap-2 text-left">
                 <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
@@ -109,6 +123,40 @@ const ContactSplitForm = ({
                     />
                   </div>
                 )}
+
+                {/* Mandatory Consent Checkbox */}
+                <div className="flex flex-col gap-1.5 p-3.5 card rounded bg-background/50 border border-border/60">
+                  <label className="flex items-start gap-3 cursor-pointer select-none group">
+                    <input
+                      type="checkbox"
+                      checked={consented}
+                      onChange={(e) => {
+                        setConsented(e.target.checked);
+                        if (e.target.checked) setConsentError(false);
+                      }}
+                      required
+                      className="sr-only"
+                    />
+                    <div className="mt-0.5 shrink-0 text-primary-cta">
+                      {consented ? (
+                        <CheckSquare className="size-5 text-primary-cta" />
+                      ) : (
+                        <Square className="size-5 text-foreground/40 group-hover:text-foreground/70 transition-colors" />
+                      )}
+                    </div>
+                    <span className="text-xs text-foreground/80 leading-relaxed">
+                      I consent to Bona Labs storing and processing my submitted information to contact me regarding AI agent deployment, and I agree to the{" "}
+                      <a href="/terms" className="text-primary-cta font-medium hover:underline">
+                        Terms & Conditions
+                      </a>.
+                    </span>
+                  </label>
+                  {consentError && (
+                    <p className="text-xs font-semibold text-red-500 pl-8">
+                      Please check the consent box before submitting.
+                    </p>
+                  )}
+                </div>
 
                 <button
                   type="submit"

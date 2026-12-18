@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { useScroll, useTransform, motion } from "motion/react";
+import { CheckSquare, Square } from "lucide-react";
 import ImageOrVideo from "@/components/ui/ImageOrVideo";
 import { sendContactEmail } from "@/lib/api/email";
 
@@ -36,11 +37,18 @@ const ContactParallaxCard = ({
     }
     return initial;
   });
+  const [consented, setConsented] = useState(false);
+  const [consentError, setConsentError] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!consented) {
+      setConsentError(true);
+      return;
+    }
+    setConsentError(false);
     setIsLoading(true);
     setError(null);
     try {
@@ -122,6 +130,36 @@ const ContactParallaxCard = ({
                   className="w-full resize-none rounded border border-primary-cta-text/15 bg-primary-cta-text/10 px-5 py-3 text-base text-white placeholder:text-white/40 focus:border-accent/50 focus:outline-none"
                 />
               )}
+
+              <div className="flex flex-col gap-1 p-3 rounded border border-primary-cta-text/15 bg-primary-cta-text/10">
+                <label className="flex items-start gap-2.5 cursor-pointer select-none group">
+                  <input
+                    type="checkbox"
+                    checked={consented}
+                    onChange={(e) => {
+                      setConsented(e.target.checked);
+                      if (e.target.checked) setConsentError(false);
+                    }}
+                    required
+                    className="sr-only"
+                  />
+                  <div className="mt-0.5 shrink-0 text-white">
+                    {consented ? (
+                      <CheckSquare className="size-4 text-white" />
+                    ) : (
+                      <Square className="size-4 text-white/50 group-hover:text-white/80 transition-colors" />
+                    )}
+                  </div>
+                  <span className="text-xs text-white/80 leading-relaxed">
+                    I consent to processing my info to respond to this request.
+                  </span>
+                </label>
+                {consentError && (
+                  <p className="text-xs font-semibold text-red-300 pl-6">
+                    Please check the consent box before submitting.
+                  </p>
+                )}
+              </div>
 
               <button
                 type="submit"
