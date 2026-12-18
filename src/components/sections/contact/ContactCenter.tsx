@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CheckSquare, Square } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import TextAnimation from "@/components/ui/TextAnimation";
 import { sendContactEmail } from "@/lib/api/email";
@@ -23,11 +24,18 @@ const ContactCenter = ({
   textAnimation,
 }: ContactCenterProps) => {
   const [email, setEmail] = useState("");
+  const [consented, setConsented] = useState(false);
+  const [consentError, setConsentError] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!consented) {
+      setConsentError(true);
+      return;
+    }
+    setConsentError(false);
     setIsLoading(true);
     setError(null);
     try {
@@ -68,24 +76,56 @@ const ContactCenter = ({
 
             <form
               onSubmit={handleSubmit}
-              className="flex flex-col md:flex-row w-full md:w-8/10 2xl:w-6/10 gap-3 md:gap-1 p-1 mt-2 md:mt-3 card rounded"
+              className="flex flex-col w-full md:w-8/10 2xl:w-6/10 gap-3 mt-2 md:mt-3"
             >
-              <input
-                type="email"
-                placeholder={inputPlaceholder}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="flex-1 px-5 py-3 md:py-0 text-base text-center md:text-left bg-transparent placeholder:opacity-75 focus:outline-none truncate"
-                aria-label="Email address"
-              />
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="flex items-center justify-center h-10 px-6 text-sm rounded primary-button text-primary-cta-text cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isLoading ? "Sending..." : buttonText}
-              </button>
+              <div className="flex flex-col md:flex-row w-full gap-3 md:gap-1 p-1 card rounded">
+                <input
+                  type="email"
+                  placeholder={inputPlaceholder}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  className="flex-1 px-5 py-3 md:py-0 text-base text-center md:text-left bg-transparent placeholder:opacity-75 focus:outline-none truncate"
+                  aria-label="Email address"
+                />
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="flex items-center justify-center h-10 px-6 text-sm rounded primary-button text-primary-cta-text cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isLoading ? "Sending..." : buttonText}
+                </button>
+              </div>
+
+              <div className="flex flex-col gap-1 p-3 card rounded bg-background/50 border border-border/60">
+                <label className="flex items-start gap-2.5 cursor-pointer select-none group text-left">
+                  <input
+                    type="checkbox"
+                    checked={consented}
+                    onChange={(e) => {
+                      setConsented(e.target.checked);
+                      if (e.target.checked) setConsentError(false);
+                    }}
+                    required
+                    className="sr-only"
+                  />
+                  <div className="mt-0.5 shrink-0 text-primary-cta">
+                    {consented ? (
+                      <CheckSquare className="size-4 text-primary-cta" />
+                    ) : (
+                      <Square className="size-4 text-foreground/40 group-hover:text-foreground/70 transition-colors" />
+                    )}
+                  </div>
+                  <span className="text-xs text-foreground/80 leading-relaxed">
+                    I agree to the processing of my contact details for inquiry follow-ups.
+                  </span>
+                </label>
+                {consentError && (
+                  <p className="text-xs font-semibold text-red-500 pl-6">
+                    Please check the consent box to proceed.
+                  </p>
+                )}
+              </div>
             </form>
 
             {error && (

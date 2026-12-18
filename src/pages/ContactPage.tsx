@@ -241,7 +241,7 @@ export default function ContactPage() {
 
                   {/* MANDATORY CONSENT CHECKBOX */}
                   <div className="flex flex-col gap-2 p-4 card rounded bg-background/60 border border-border/80">
-                    <label className="flex items-start gap-3 cursor-pointer select-none">
+                    <label className="flex items-start gap-3 cursor-pointer select-none group">
                       <input
                         type="checkbox"
                         checked={consented}
@@ -249,13 +249,14 @@ export default function ContactPage() {
                           setConsented(e.target.checked);
                           if (e.target.checked) setConsentError(false);
                         }}
+                        required
                         className="sr-only"
                       />
                       <div className="mt-0.5 shrink-0 text-primary-cta">
                         {consented ? (
                           <CheckSquare className="size-5 text-primary-cta" />
                         ) : (
-                          <Square className="size-5 text-foreground/40 hover:text-foreground/70 transition-colors" />
+                          <Square className="size-5 text-foreground/40 group-hover:text-foreground/70 transition-colors" />
                         )}
                       </div>
                       <span className="text-xs md:text-sm text-foreground/85 leading-relaxed">
@@ -268,7 +269,7 @@ export default function ContactPage() {
                     </label>
                     {consentError && (
                       <p className="text-xs font-semibold text-red-500 pl-8">
-                        Please check the consent checkbox before submitting your inquiry.
+                        Please check the consent box before submitting your inquiry.
                       </p>
                     )}
                   </div>
