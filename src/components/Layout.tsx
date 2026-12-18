@@ -14,7 +14,7 @@ export default function Layout() {
       <SiteBackgroundSlot />
       <NavbarInline
         logo="Bona Labs"
-        logoImageSrc="https://storage.googleapis.com/webild/users/user_3N5hrMw571SZPYsZNsw2FvgCAq1/uploaded-1797593671267-dl4frcfl.png"
+        logoImageSrc="https://storage.googleapis.com/webild/users/user_3N5hrMw571SZPYsZNsw2FvgCAq1/uploaded-1797594275959-ep3t31ii.png"
         navItems={[
           { name: "Home", href: "/" },
           { name: "Features", href: "/#features" },
@@ -29,7 +29,7 @@ export default function Layout() {
       </main>
       <FooterSimpleReveal
         brand="Bona Labs"
-        logoImageSrc="https://storage.googleapis.com/webild/users/user_3N5hrMw571SZPYsZNsw2FvgCAq1/uploaded-1797593671267-dl4frcfl.png"
+        logoImageSrc="https://storage.googleapis.com/webild/users/user_3N5hrMw571SZPYsZNsw2FvgCAq1/uploaded-1797594275959-ep3t31ii.png"
         columns={[
           {
             title: "Solutions",

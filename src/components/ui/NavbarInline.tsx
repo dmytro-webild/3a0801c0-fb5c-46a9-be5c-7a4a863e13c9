@@ -46,11 +46,11 @@ const NavbarInline = ({ logo, logoImageSrc, navItems, ctaButton }: NavbarInlineP
           className="flex items-center shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded-xl"
         >
           {logoImageSrc ? (
-            <div className="bg-white/95 px-3 py-1.5 rounded-xl shadow-xs border border-white/40 flex items-center justify-center transition-transform duration-200 group-hover:scale-[1.02]">
+            <div className="py-1 px-1 sm:px-1.5 flex items-center justify-center transition-transform duration-200 group-hover:scale-[1.03]">
               <img
                 src={logoImageSrc}
                 alt={logo}
-                className="h-6 sm:h-7 md:h-7.5 w-auto object-contain drop-shadow-2xs"
+                className="h-7 sm:h-8 md:h-8.5 w-auto object-contain drop-shadow-sm"
               />
             </div>
           ) : (
