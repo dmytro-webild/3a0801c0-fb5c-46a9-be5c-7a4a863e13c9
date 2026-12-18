@@ -25,6 +25,7 @@ export default function AboutPage() {
             "mainEntity": {
               "@type": "Organization",
               "name": "Bona Labs",
+              "email": "info@thebonalabs.com",
               "founder": "Healthcare AI Engineers & Clinical Advisors",
               "sameAs": [BONALABS_LINKEDIN],
               "knowsAbout": [

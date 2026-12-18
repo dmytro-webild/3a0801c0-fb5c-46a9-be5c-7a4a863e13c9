@@ -41,6 +41,7 @@ export default function ContactPage() {
             "mainEntity": {
               "@type": "Organization",
               "name": "Bona Labs",
+              "email": "info@thebonalabs.com",
               "sameAs": [BONALABS_LINKEDIN]
             }
           })
@@ -89,6 +90,21 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex flex-col gap-4">
+                  <a
+                    href="mailto:info@thebonalabs.com"
+                    className="p-4 card rounded flex items-center gap-4 hover:border-primary-cta transition-colors group"
+                  >
+                    <div className="p-3 rounded-lg bg-foreground/5 text-primary-cta border border-foreground/10 flex items-center justify-center group-hover:bg-primary-cta group-hover:text-primary-cta-text transition-colors">
+                      <Mail className="size-6" />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="text-xs text-foreground/60">Official Email Inquiry</span>
+                      <span className="text-base font-semibold text-foreground group-hover:text-primary-cta transition-colors">
+                        info@thebonalabs.com
+                      </span>
+                    </div>
+                  </a>
+
                   <a
                     href={BONALABS_LINKEDIN}
                     target="_blank"
