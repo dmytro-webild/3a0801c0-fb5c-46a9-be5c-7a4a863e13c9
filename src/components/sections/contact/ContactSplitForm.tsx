@@ -147,7 +147,7 @@ const ContactSplitForm = ({
                 Ready to transform your practice scheduling?
               </h3>
               <p className="text-sm md:text-base text-foreground/75 mt-2 leading-relaxed">
-                Book a consultation to see how Bona Labs AI bots automate appointments and calendar management.
+                Book a consultation to see how Bona Labs AI agents automate appointments and calendar management.
               </p>
             </div>
           </div>

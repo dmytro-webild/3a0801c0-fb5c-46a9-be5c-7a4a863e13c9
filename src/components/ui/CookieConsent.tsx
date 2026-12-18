@@ -129,7 +129,7 @@ export default function CookieConsent() {
               <div className="flex items-center justify-between p-3 card rounded bg-background/60">
                 <div className="space-y-0.5">
                   <div className="font-semibold text-foreground">Analytics & Performance</div>
-                  <p className="text-[11px] text-foreground/75">Helps us refine bot scheduling performance.</p>
+                  <p className="text-[11px] text-foreground/75">Helps us refine agent scheduling performance.</p>
                 </div>
                 <input
                   type="checkbox"
