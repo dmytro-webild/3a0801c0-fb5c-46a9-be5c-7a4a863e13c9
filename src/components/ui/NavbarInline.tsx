@@ -50,7 +50,7 @@ const NavbarInline = ({ logo, logoImageSrc, navItems, ctaButton }: NavbarInlineP
               <img
                 src={logoImageSrc}
                 alt={logo}
-                className="h-7 sm:h-8 md:h-8.5 w-auto object-contain drop-shadow-sm"
+                className="h-9 sm:h-10 md:h-11 w-auto object-contain drop-shadow-sm"
               />
             </div>
           ) : (
