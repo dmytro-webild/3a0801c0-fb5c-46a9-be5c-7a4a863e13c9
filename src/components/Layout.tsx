@@ -6,6 +6,8 @@ import NavbarInline from "@/components/ui/NavbarInline";
 import FooterSimpleReveal from "@/components/sections/footer/FooterSimpleReveal";
 import CookieConsent from "@/components/ui/CookieConsent";
 
+const BONALABS_LINKEDIN = "https://www.linkedin.com/company/bonalabs";
+
 export default function Layout() {
   return (
     <StyleProvider buttonVariant="arrow" siteBackground="none" heroBackground="none">
@@ -14,11 +16,13 @@ export default function Layout() {
         logo="Bona Labs"
         logoImageSrc="https://storage.googleapis.com/webild/users/user_3N5hrMw571SZPYsZNsw2FvgCAq1/uploaded-1796568446451-cyxlnstz.png"
         navItems={[
-          { name: "Features", href: "#features" },
-          { name: "Testimonials", href: "#testimonials" },
-          { name: "Contact", href: "#contact" },
+          { name: "Home", href: "/" },
+          { name: "Features", href: "/#features" },
+          { name: "Workflow Demo", href: "/demo" },
+          { name: "About Us", href: "/about" },
+          { name: "Contact Us", href: "/contact" },
         ]}
-        ctaButton={{ text: "Book Info & Demo", href: "#contact" }}
+        ctaButton={{ text: "Book Info & Demo", href: "/contact" }}
       />
       <main className="flex-grow">
         <Outlet />
@@ -30,41 +34,47 @@ export default function Layout() {
           {
             title: "Solutions",
             items: [
-              { label: "Patient Appointments", href: "#features" },
-              { label: "Doctor Calendar Booking", href: "#features" },
-              { label: "Appointment Rescheduling", href: "#features" },
-              { label: "EHR Integration", href: "#features" },
+              { label: "Patient Appointments", href: "/#features" },
+              { label: "Doctor Calendar Sync", href: "/#features" },
+              { label: "Instant Rescheduling", href: "/#features" },
+              { label: "EHR Integration", href: "/demo" },
             ],
           },
           {
             title: "Company",
             items: [
-              { label: "About Bona Labs", href: "#" },
-              { label: "Clinical Advisors", href: "#" },
-              { label: "Careers", href: "#" },
-              { label: "News", href: "#" },
+              { label: "About Bona Labs", href: "/about" },
+              { label: "Workflow Demo", href: "/demo" },
+              { label: "LinkedIn Profile", href: BONALABS_LINKEDIN },
+              { label: "Contact Us", href: "/contact" },
             ],
           },
           {
             title: "Resources",
             items: [
-              { label: "Documentation", href: "#" },
-              { label: "HIPAA Security", href: "#" },
-              { label: "Case Studies", href: "#" },
-              { label: "Support", href: "#" },
+              { label: "AI Workflow Demo", href: "/demo" },
+              { label: "HIPAA Security", href: "/terms" },
+              { label: "BonaLabs LinkedIn", href: BONALABS_LINKEDIN },
+              { label: "Support & Demo Request", href: "/contact" },
             ],
           },
           {
             title: "Legal",
             items: [
-              { label: "Privacy Policy", href: "#" },
-              { label: "Terms of Service", href: "#" },
-              { label: "HIPAA Compliance", href: "#" },
+              { label: "Terms & Conditions", href: "/terms" },
+              { label: "HIPAA Compliance", href: "/terms" },
+              { label: "Privacy Policy", href: "/terms" },
             ],
           },
         ]}
         copyright="© 2026 Bona Labs. All rights reserved."
-        links={[{ label: "Privacy Policy" }, { label: "Terms of Service" }]}
+        links={[
+          { label: "About Us", href: "/about" },
+          { label: "Workflow Demo", href: "/demo" },
+          { label: "Contact Us", href: "/contact" },
+          { label: "Terms & Conditions", href: "/terms" },
+          { label: "LinkedIn", href: BONALABS_LINKEDIN },
+        ]}
       />
       <CookieConsent />
     </StyleProvider>

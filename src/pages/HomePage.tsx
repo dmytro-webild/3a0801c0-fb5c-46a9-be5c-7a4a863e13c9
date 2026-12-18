@@ -22,9 +22,9 @@ export default function HomePage() {
             "https://storage.googleapis.com/webild/default/templates/skincare/image8.avif",
           ]}
           avatarText="Trusted by 500+ clinics & medical practices"
-          title="AI Bots for Healthcare Administrative Work"
-          description="Automate patient appointments, doctor calendar booking, instant rescheduling, and administrative workflows with intelligent AI bots built for modern practices."
-          primaryButton={{ text: "Book Info & Demo", href: "#contact" }}
+          title="AI Agents for Healthcare Administrative Work"
+          description="Automate patient appointments, doctor calendar booking, instant rescheduling, and administrative workflows with intelligent AI agents built for modern practices."
+          primaryButton={{ text: "Book Info & Demo", href: "/demo" }}
           secondaryButton={{ text: "Explore Features", href: "#features" }}
           names={["Epic Systems", "Cerner", "AthenaHealth", "eClinicalWorks", "Allscripts", "Google Calendar", "Outlook Medical"]}
           imageSrc="https://img.b2bpic.net/free-photo/medical-assistant-examines-patient-back-muscles-with-physical-touch-technique_482257-122748.jpg"
@@ -36,11 +36,11 @@ export default function HomePage() {
           textAnimation="slide-up"
           tag="Healthcare Automation"
           title="Simplify Patient & Doctor Workflows"
-          description="Intelligent AI bots designed to streamline healthcare administration, eliminate scheduling bottlenecks, and minimize no-shows."
+          description="Intelligent AI agents designed to streamline healthcare administration, eliminate scheduling bottlenecks, and minimize no-shows."
           features={[
             {
               title: "Patient Appointment Booking",
-              description: "24/7 conversational AI bots handle inbound appointment requests, insurance verification, and automated confirmations.",
+              description: "24/7 conversational AI agents handle inbound appointment requests, insurance verification, and automated confirmations.",
               bentoComponent: "chat-marquee",
               aiIcon: Bot,
               userIcon: User,
@@ -58,7 +58,7 @@ export default function HomePage() {
                   aiResponse: "Sure! I can move your Thursday appointment to Friday at 11:00 AM or 3:15 PM.",
                 },
               ],
-              placeholder: "Ask Bona AI to schedule or reschedule...",
+              placeholder: "Ask Bona AI Agent to schedule or reschedule...",
             },
             {
               title: "Doctor Calendar & Shift Sync",
@@ -72,7 +72,7 @@ export default function HomePage() {
             },
             {
               title: "Automated Rescheduling & Reminders",
-              description: "Proactive SMS and voice bots manage cancellation requests and fill empty calendar slots automatically.",
+              description: "Proactive SMS and voice agents manage cancellation requests and fill empty calendar slots automatically.",
               bentoComponent: "orbiting-icons",
               centerIcon: Bot,
               orbitIcons: [Calendar, Clock, RefreshCw],
@@ -115,7 +115,7 @@ export default function HomePage() {
       <div id="testimonials" data-section="testimonials">
         <TestimonialTrustCard
           textAnimation="slide-up"
-          quote="Bona Labs' AI bots transformed our clinic's operations. Patient scheduling phone calls dropped by 75%, and doctor calendar booking is now completely automated."
+          quote="Bona Labs' AI agents transformed our clinic's operations. Patient scheduling phone calls dropped by 75%, and doctor calendar booking is now completely automated."
           rating={5}
           author="Dr. Sarah Chen, Chief Medical Officer at Apex Health"
           avatars={[
@@ -132,7 +132,7 @@ export default function HomePage() {
           textAnimation="slide-up"
           tag="Contact Us"
           title="Book Info & Schedule a Demo"
-          description="Get in touch with the Bona Labs team to learn how our AI bots can automate calendar booking and patient scheduling for your practice."
+          description="Get in touch with the Bona Labs team to learn how our AI agents can automate calendar booking and patient scheduling for your practice."
           buttonText="Submit Request"
           imageSrc="https://img.b2bpic.net/free-photo/doctor-with-stethoscope-tablet_23-2148168370.jpg?_wi=2"
           inputs={[
